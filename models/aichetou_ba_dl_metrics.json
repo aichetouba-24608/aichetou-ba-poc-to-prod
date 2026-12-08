@@ -1,0 +1,8 @@
+{
+  "model": "dl",
+  "accuracy": 0.4654,
+  "macro_f1": 0.3994,
+  "weighted_f1": 0.4504,
+  "top3_accuracy": 0.6596,
+  "n_test": 520
+}
