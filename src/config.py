@@ -4,7 +4,8 @@ from pathlib import Path
 AUTHOR = "aichetou_ba"
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "data" / "stackoverflow_posts.csv"
+DATA_DIR = ROOT / "data"
+DATA_PATH = DATA_DIR / "stackoverflow_posts.csv"
 MODELS_DIR = ROOT / "models"
 
 # Data
@@ -12,11 +13,6 @@ MIN_SAMPLES_PER_TAG = 30   # keep tags with at least this many posts (main tag o
 TEST_SIZE = 0.15
 VAL_SIZE = 0.15
 SEED = 42
-
-# Artifact names (author name in every model filename)
-ML_MODEL_PATH = MODELS_DIR / f"{AUTHOR}_ml_tfidf_logreg.joblib"
-DL_MODEL_PATH = MODELS_DIR / f"{AUTHOR}_dl_textcnn.pt"
-BERT_MODEL_DIR = MODELS_DIR / f"{AUTHOR}_bert_distilbert"
 
 # Deep learning (TextCNN) hyper-parameters
 DL = {

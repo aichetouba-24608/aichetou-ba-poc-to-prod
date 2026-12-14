@@ -1,0 +1,4 @@
+# Streamlit user interface (Render). It only calls the API.
+streamlit>=1.40
+requests>=2.31
+pandas>=2.0

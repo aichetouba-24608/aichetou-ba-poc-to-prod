@@ -4,6 +4,7 @@ Task: predict the main tag of a post (tag_position == 0) from its title.
 """
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -18,12 +19,28 @@ def clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def load_main_tag_dataset(path=config.DATA_PATH, min_samples=config.MIN_SAMPLES_PER_TAG) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    required = {"post_id", "tag_name", "tag_position", "title"}
-    missing = required - set(df.columns)
-    if missing:
-        raise ValueError(f"Missing columns in dataset: {missing}")
+REQUIRED_COLUMNS = {"post_id", "tag_name", "tag_position", "title"}
+
+
+def read_raw_data(path=config.DATA_DIR) -> pd.DataFrame:
+    """Read one CSV file, or every CSV file of a folder (old data + new data dropped there)."""
+    path = Path(path)
+    files = sorted(path.glob("*.csv")) if path.is_dir() else [path]
+    if not files:
+        raise FileNotFoundError(f"No CSV file found in {path}")
+    frames = []
+    for f in files:
+        df = pd.read_csv(f)
+        missing = REQUIRED_COLUMNS - set(df.columns)
+        if missing:
+            raise ValueError(f"{f.name}: missing columns {missing}")
+        frames.append(df)
+    # the same post can appear in several files: keep it once
+    return pd.concat(frames, ignore_index=True).drop_duplicates(["post_id", "tag_name"])
+
+
+def load_main_tag_dataset(path=config.DATA_DIR, min_samples=config.MIN_SAMPLES_PER_TAG) -> pd.DataFrame:
+    df = read_raw_data(path)
 
     main = (
         df[df["tag_position"] == 0]

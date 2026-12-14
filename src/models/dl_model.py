@@ -1,7 +1,6 @@
 """Deep learning model: TextCNN (Kim, 2014) trained from scratch with PyTorch."""
 import copy
-import re
-from collections import Counter
+import json
 from pathlib import Path
 
 import numpy as np
@@ -10,32 +9,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from src import config
-
-PAD, UNK = "<pad>", "<unk>"
-
-
-def tokenize(text: str):
-    return re.findall(r"[a-z0-9#+.\-_]+", text.lower())
-
-
-class Vocab:
-    def __init__(self, itos):
-        self.itos = list(itos)
-        self.stoi = {w: i for i, w in enumerate(self.itos)}
-
-    @classmethod
-    def build(cls, texts, min_freq=1):
-        counter = Counter(tok for t in texts for tok in tokenize(t))
-        words = sorted(w for w, c in counter.items() if c >= min_freq)
-        return cls([PAD, UNK] + words)
-
-    def encode(self, text, max_len):
-        ids = [self.stoi.get(t, 1) for t in tokenize(text)][:max_len]
-        return ids + [0] * (max_len - len(ids))
-
-    def __len__(self):
-        return len(self.itos)
-
+from src.models.text_vocab import Vocab
 
 class TextCNN(nn.Module):
     def __init__(self, vocab_size, num_classes, embed_dim, num_filters, kernel_sizes, dropout):
@@ -114,13 +88,27 @@ class DLTagClassifier:
         probs = F.softmax(self._logits(self._tensor(list(texts))), dim=1).numpy()
         return [[(self.labels[i], float(r[i])) for i in r.argsort()[::-1][:k]] for r in probs]
 
-    def save(self, path: Path = config.DL_MODEL_PATH):
+    def save(self, path: Path):
+        """Save the PyTorch checkpoint (.pt) and export the network to ONNX (.onnx + .json) for the API."""
+        path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"state_dict": self.model.state_dict(), "vocab": self.vocab.itos,
                     "labels": self.labels, "params": self.params}, path)
+        self.export_onnx(path)
+
+    def export_onnx(self, path: Path):
+        path = Path(path)
+        self.model.eval()
+        dummy = torch.zeros((1, self.params["max_len"]), dtype=torch.long)
+        torch.onnx.export(self.model, (dummy,), str(path.with_suffix(".onnx")),
+                          input_names=["input_ids"], output_names=["logits"],
+                          dynamic_axes={"input_ids": {0: "batch"}, "logits": {0: "batch"}},
+                          dynamo=False)
+        meta = {"vocab": self.vocab.itos, "labels": self.labels, "max_len": self.params["max_len"]}
+        path.with_suffix(".json").write_text(json.dumps(meta))
 
     @classmethod
-    def load(cls, path: Path = config.DL_MODEL_PATH):
+    def load(cls, path: Path):
         ckpt = torch.load(path, map_location="cpu", weights_only=False)
         obj = cls(ckpt["params"])
         obj.vocab, obj.labels = Vocab(ckpt["vocab"]), ckpt["labels"]

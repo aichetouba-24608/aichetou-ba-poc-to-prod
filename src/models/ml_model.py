@@ -38,10 +38,10 @@ class MLTagClassifier:
             out.append([(classes[i], float(row[i])) for i in idx])
         return out
 
-    def save(self, path: Path = config.ML_MODEL_PATH):
+    def save(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
         joblib.dump(self.pipeline, path)
 
     @classmethod
-    def load(cls, path: Path = config.ML_MODEL_PATH):
+    def load(cls, path: Path):
         return cls(joblib.load(path))

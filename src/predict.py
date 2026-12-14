@@ -1,45 +1,58 @@
-"""Load a trained model and predict tags for new titles.
+"""Load a registered model and predict tags for new titles.
 
 Usage:
     python -m src.predict --model ml "How do I sort a list of dicts by value?"
+    python -m src.predict --model ml-v1 "How do I sort a list of dicts by value?"
 """
 import argparse
 from functools import lru_cache
 
-from src import config
+from src import config, registry
 from src.preprocessing.data import clean_text
 
 
-@lru_cache(maxsize=3)
-def load_model(model_name: str):
-    if model_name == "ml":
+@lru_cache(maxsize=4)
+def _load(model_type: str, file: str):
+    path = config.MODELS_DIR / file
+    if not path.exists():
+        raise FileNotFoundError(path)
+    if model_type == "ml":
         from src.models.ml_model import MLTagClassifier
-        return MLTagClassifier.load(config.ML_MODEL_PATH)
-    if model_name == "dl":
+        return MLTagClassifier.load(path)
+    if model_type == "dl":
+        # production: ONNX Runtime (light). PyTorch checkpoint only as a fallback.
+        if path.with_suffix(".onnx").exists():
+            from src.models.dl_onnx import DLOnnxPredictor
+            return DLOnnxPredictor.load(path)
         from src.models.dl_model import DLTagClassifier
-        return DLTagClassifier.load(config.DL_MODEL_PATH)
-    if model_name == "bert":
+        return DLTagClassifier.load(path)
+    if model_type == "bert":
         from src.models.bert_model import BertTagClassifier
-        return BertTagClassifier.load(config.BERT_MODEL_DIR)
-    raise ValueError(f"Unknown model: {model_name}")
+        return BertTagClassifier.load(path)
+    raise ValueError(model_type)
 
 
-def predict_tags(titles, model_name="ml", k=3):
-    model = load_model(model_name)
-    inputs = list(titles) if model_name == "bert" else [clean_text(t) for t in titles]
-    return [
+def predict_tags(titles, model_id="ml", k=3):
+    """model_id: a type ('ml' = latest version) or a precise version ('ml-v1')."""
+    entry = registry.resolve(model_id)
+    model = _load(entry["type"], entry["file"])
+    inputs = list(titles) if entry["type"] == "bert" else [clean_text(t) for t in titles]
+    results = [
         {"title": t, "predictions": [{"tag": tag, "probability": round(p, 4)} for tag, p in preds]}
         for t, preds in zip(titles, model.predict_top_k(inputs, k))
     ]
+    return entry["id"], results
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=["ml", "dl", "bert"], default="ml")
+    parser.add_argument("--model", default="ml", help="ml, dl, or a version such as ml-v1")
     parser.add_argument("-k", type=int, default=3)
     parser.add_argument("titles", nargs="+")
     args = parser.parse_args()
-    for r in predict_tags(args.titles, args.model, args.k):
+    used, results = predict_tags(args.titles, args.model, args.k)
+    print(f"model: {used}")
+    for r in results:
         print(r["title"])
         for p in r["predictions"]:
             print(f"   {p['tag']:<15} {p['probability']:.3f}")

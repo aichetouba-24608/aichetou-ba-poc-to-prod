@@ -2,92 +2,97 @@
 
 **Author:** Aichetou Alioune Ba, EPF Montpellier
 
-Predict the **main tag** of a Stack Overflow post from its **title** and serve the models as a micro-service.
+Predict the **main tag** of a Stack Overflow post from its **title**, serve the models with an API,
+offer a user interface, and keep every model version so they can be compared.
 
 ## 1. POC definition
 
 | Item | Choice |
 |---|---|
 | Business value | Suggest a tag automatically when a user writes a question, so posts reach the right experts faster |
-| Data | `data/stackoverflow_posts.csv`: 9,999 rows (post_id, tag_name, tag_id, tag_position, title), 4,609 posts, 681 tags |
-| Target | Main tag (`tag_position == 0`), restricted to the **25 tags with ≥ 30 posts** (3,465 posts) |
+| Data | CSV files in `data/` (columns post_id, tag_name, tag_id, tag_position, title). **All CSV files of the folder are combined** |
+| Target | Main tag (`tag_position == 0`), restricted to tags with ≥ 30 posts |
 | Split | Stratified 70 / 15 / 15 (train / validation / test), seed 42 |
-| Success criteria | Beat the majority-class baseline (14.6%) by a wide margin; top-3 accuracy ≥ 70% so the top-3 suggestions are useful in a UI |
+| Success criteria | Beat the majority-class baseline (14.6%); top-3 accuracy ≥ 70% |
 
-## 2. Models
+## 2. Models and versions
 
-All model files carry the author's name.
-
-| Model | Type | File |
+| Type | Model | Saved as |
 |---|---|---|
-| TF-IDF (word 1-2 grams + char 2-5 grams) + Logistic Regression | Machine learning | `models/aichetou_ba_ml_tfidf_logreg.joblib` |
-| TextCNN (embeddings + 3 convolution widths + max-pooling), PyTorch, trained from scratch | Deep learning | `models/aichetou_ba_dl_textcnn.pt` |
-| DistilBERT fine-tuning | Deep learning (optional) | `models/aichetou_ba_bert_distilbert/` (created by `--model bert`) |
+| `ml` | TF-IDF (word + char n-grams) + Logistic Regression | `models/aichetou_ba_ml_vN.joblib` |
+| `dl` | TextCNN (PyTorch, trained from scratch) | checkpoint `aichetou_ba_dl_vN.pt` + production export `aichetou_ba_dl_vN.onnx` / `.json` |
+| `bert` | DistilBERT fine-tuning (optional, needs Hugging Face access) | folder `aichetou_ba_bert_vN/` |
 
-## 3. Results (test set, 520 posts, 25 classes)
+Every training run creates a **new version** (`ml-v1`, `ml-v2`, …) recorded in `models/registry.json`
+with its date, metrics, training size and data files. Old versions are kept.
+Asking for `ml` gives the latest version; asking for `ml-v1` gives that exact version.
+
+**Why ONNX?** PyTorch takes ~500 MB of memory, more than a free Render instance (512 MB).
+The TextCNN is exported to ONNX and served with ONNX Runtime: same predictions, API at ~275 MB.
+
+### Results v1 (test set, 520 posts, 25 classes)
 
 | Model | Accuracy | Macro F1 | Weighted F1 | Top-3 accuracy |
 |---|---|---|---|---|
 | Majority class (c#) | 0.146 | – | – | – |
-| **ML: TF-IDF + LogReg** | **0.567** | **0.541** | **0.566** | **0.758** |
-| DL: TextCNN | 0.465 | 0.399 | 0.450 | 0.660 |
+| **ml-v1** | **0.567** | **0.541** | **0.566** | **0.758** |
+| dl-v1 | 0.465 | 0.399 | 0.450 | 0.660 |
 
-Per-class reports are in `models/*_classification_report.txt`.
+With ~2,400 short titles the TextCNN overfits; character n-grams help the linear model with `c#`, `.net`…
+Many errors are between overlapping tags (`c#` / `.net` / `asp.net`), hence the much higher top-3 accuracy.
 
-**Analysis**
-- The linear TF-IDF model wins: with ~2,400 short titles, a CNN trained from scratch overfits (training loss → 0.15 while validation accuracy plateaus at ~46%). Character n-grams also help with rare words and spellings (`c#`, `.net`, `nsstring`).
-- Many errors are between tags that genuinely overlap: `c#` / `.net` / `asp.net`, `iphone` / `objective-c`, `javascript` / `jquery`. A title often fits several of them, which is why top-3 accuracy (76%) is much higher than top-1.
-- The ML model was refit on train + validation after choosing `C=10` on validation; the TextCNN uses validation for early stopping.
-- A pre-trained model (DistilBERT) is the natural next step to close the gap for the deep learning approach.
+## 3. API (FastAPI)
 
-## 4. Project structure
+| Endpoint | Use |
+|---|---|
+| `GET /health` | Is the service up? |
+| `GET /models` | List of every model version with metrics and a `latest` flag |
+| `POST /predict` | One or several titles (JSON): `{"titles": ["..."], "model": "ml", "k": 3}` |
+| `POST /predict/file` | Batch: upload a CSV with a `title` column, get the CSV back with predicted tags |
 
-```
-src/
-  config.py                 paths, hyper-parameters, author name
-  preprocessing/data.py     loading, cleaning, stratified splits
-  models/ml_model.py        TF-IDF + Logistic Regression
-  models/dl_model.py        TextCNN (PyTorch)
-  models/bert_model.py      DistilBERT fine-tuning
-  train.py                  training + evaluation CLI
-  predict.py                inference CLI
-  api/app.py                FastAPI micro-service
-tests/                      unit tests (data, models, API)
-models/                     trained models + metrics
-Dockerfile, .github/workflows/ci.yml
-```
+Interactive documentation: `/docs`.
 
-## 5. How to run
+## 4. User interface (Streamlit)
+
+`ui/streamlit_app.py` calls the API (URL in the `API_URL` environment variable):
+model choice (list loaded from `GET /models`), one question, batch file, comparison of all versions.
+
+## 5. How to run locally
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
-# Train (writes model + metrics into models/)
-python -m src.train --model ml
-python -m src.train --model dl
-python -m src.train --model bert     # needs internet (Hugging Face); GPU / Colab recommended
-
-# Predict
-python -m src.predict --model ml "How to parse JSON in python" "jquery click event not firing"
-
-# Tests
+python -m src.train --model ml        # or dl, bert, all  -> creates a new version
+python -m src.predict --model ml-v1 "How to parse JSON in python"
 pytest -q
 
-# API
-uvicorn src.api.app:app --port 8000
-curl -X POST localhost:8000/predict -H "Content-Type: application/json" \
-     -d '{"titles": ["NSString to int in objective-c"], "model": "ml", "k": 3}'
-
-# Docker
-docker build -t aichetou-ba-tag-predictor .
-docker run -p 8000:8000 aichetou-ba-tag-predictor
+uvicorn src.api.app:app --port 8000               # terminal 1 -> http://localhost:8000/docs
+streamlit run ui/streamlit_app.py                 # terminal 2 -> http://localhost:8501
 ```
 
-## 6. Production practices applied
+## 6. Deployment on Render (two web services from this repo)
 
-1. Code organised in modules instead of notebooks
-2. Version control ready (`.gitignore`, CI workflow)
-3. Single config file, fixed seeds, pinned dependencies → reproducible
-4. Unit tests for data, models and API (`pytest`, 9 tests)
-5. Automated tests on every push (GitHub Actions)
-6. Model served as a micro-service (FastAPI) and containerised (Docker)
+| Service | Build command | Start command | Environment |
+|---|---|---|---|
+| API | `pip install -r requirements.txt` | `uvicorn src.api.app:app --host 0.0.0.0 --port $PORT` | `PYTHON_VERSION=3.12.10` |
+| Interface | `pip install -r requirements-ui.txt` | `streamlit run ui/streamlit_app.py --server.port $PORT --server.address 0.0.0.0` | `PYTHON_VERSION=3.12.10`, `API_URL=<API URL>` |
+
+Free instances sleep after 15 minutes without traffic: the first request then takes about a minute.
+
+## 7. Project structure
+
+```
+data/                       CSV files (old + new data are combined)
+models/                     model versions + registry.json + test reports
+src/config.py               paths and hyper-parameters
+src/registry.py             model versions (list, register, resolve)
+src/preprocessing/data.py   loading, cleaning, stratified splits
+src/models/                 ml_model, dl_model (PyTorch), dl_onnx (production), bert_model, text_vocab
+src/train.py                train + evaluate + register a new version
+src/predict.py              inference
+src/api/app.py              FastAPI micro-service
+ui/streamlit_app.py         Streamlit interface
+tests/                      data, models, registry and API tests (18)
+requirements*.txt           production API / interface / development
+Dockerfile, .github/workflows/ci.yml
+```

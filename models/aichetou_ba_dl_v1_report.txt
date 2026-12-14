@@ -1,0 +1,31 @@
+               precision    recall  f1-score   support
+
+         .net       0.43      0.16      0.23        19
+      android       1.00      0.45      0.62        11
+  apache-flex       1.00      0.57      0.73         7
+      asp.net       0.29      0.43      0.34        23
+  asp.net-mvc       0.50      0.14      0.22         7
+            c       0.33      0.27      0.30        11
+           c#       0.40      0.47      0.43        76
+          c++       0.62      0.54      0.58        28
+          css       0.00      0.00      0.00         6
+       django       0.75      1.00      0.86         6
+         html       0.42      0.62      0.50        13
+       iphone       0.43      0.46      0.44        35
+         java       0.48      0.58      0.53        53
+   javascript       0.54      0.39      0.46        33
+       jquery       0.50      0.53      0.51        19
+        mysql       0.33      0.25      0.29         8
+  objective-c       0.00      0.00      0.00         7
+          php       0.46      0.70      0.55        69
+       python       0.48      0.48      0.48        33
+         ruby       0.60      0.60      0.60         5
+ruby-on-rails       1.00      0.33      0.50        15
+          sql       0.50      0.33      0.40        15
+   sql-server       1.00      0.12      0.22         8
+      windows       0.00      0.00      0.00         5
+          wpf       0.33      0.12      0.18         8
+
+     accuracy                           0.47       520
+    macro avg       0.50      0.38      0.40       520
+ weighted avg       0.48      0.47      0.45       520

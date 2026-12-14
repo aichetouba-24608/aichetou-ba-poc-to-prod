@@ -27,3 +27,16 @@ def test_dl_model_fit_predict_save_load(tmp_path):
     path = tmp_path / "dl.pt"
     model.save(path)
     assert DLTagClassifier.load(path).predict(["java arraylist"]) == ["java"]
+
+
+def test_dl_onnx_export_gives_same_predictions(tmp_path):
+    from src.models.dl_onnx import DLOnnxPredictor
+    model = DLTagClassifier({"epochs": 5, "max_len": 8, "embed_dim": 16, "num_filters": 8,
+                             "batch_size": 8, "patience": 5})
+    model.fit(TEXTS, LABELS, TEXTS[:6], LABELS[:6], verbose=False)
+    path = tmp_path / "dl_v1.pt"
+    model.save(path)
+    assert path.with_suffix(".onnx").exists() and path.with_suffix(".json").exists()
+    onnx = DLOnnxPredictor.load(path)
+    for (l1, p1), (l2, p2) in zip(model.predict_top_k(TEXTS[:3], 2)[0], onnx.predict_top_k(TEXTS[:3], 2)[0]):
+        assert l1 == l2 and abs(p1 - p2) < 1e-4

@@ -81,13 +81,13 @@ class BertTagClassifier:
     def predict_top_k(self, texts, k=3):
         return [[(self.labels[i], float(r[i])) for i in r.argsort()[::-1][:k]] for r in self._probs(list(texts))]
 
-    def save(self, path: Path = config.BERT_MODEL_DIR):
+    def save(self, path: Path):
         path.mkdir(parents=True, exist_ok=True)
         self.model.save_pretrained(path)
         self.tokenizer.save_pretrained(path)
 
     @classmethod
-    def load(cls, path: Path = config.BERT_MODEL_DIR):
+    def load(cls, path: Path):
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         obj = cls()
