@@ -66,3 +66,19 @@ def test_predict_file_returns_csv():
 def test_predict_file_needs_title_column():
     r = client.post("/predict/file", files={"file": ("q.csv", "text\nhello\n", "text/csv")})
     assert r.status_code == 400
+
+
+def test_threshold_flags_uncertain_predictions():
+    title = ["How to parse JSON in python"]
+    sure = client.post("/predict", json={"titles": title, "model": "ml", "threshold": 0.5}).json()["results"][0]
+    assert sure["confident"] and sure["predicted_tag"] == "python"
+    # with an impossible threshold, nothing is confident: no tag is imposed, suggestions are kept
+    unsure = client.post("/predict", json={"titles": title, "model": "ml", "threshold": 1.0}).json()["results"][0]
+    assert not unsure["confident"] and unsure["predicted_tag"] is None
+    assert len(unsure["predictions"]) == 3
+
+
+def test_threshold_in_batch_file():
+    csv = "title\nHow to parse JSON in python\n"
+    r = client.post("/predict/file", files={"file": ("q.csv", csv, "text/csv")}, data={"threshold": "1.0"})
+    assert "uncertain" in r.text and "confident" in r.text.splitlines()[0]

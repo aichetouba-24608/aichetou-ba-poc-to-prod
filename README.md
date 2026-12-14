@@ -52,6 +52,11 @@ Many errors are between overlapping tags (`c#` / `.net` / `asp.net`), hence the 
 
 Interactive documentation: `/docs`.
 
+**Confidence threshold** (`threshold`, default 0.5, set in `src/config.py`): if the best probability is below it,
+the prediction is flagged as uncertain (`"confident": false`, `"predicted_tag": null`, `uncertain` in the batch CSV).
+The suggestions are still returned so a human can check them. Example: `How to convert NSString to int` → dl-v1
+hesitates (0.42) and the answer is flagged instead of returning a wrong tag with confidence.
+
 ## 4. User interface (Streamlit)
 
 `ui/streamlit_app.py` calls the API (URL in the `API_URL` environment variable):
@@ -92,7 +97,7 @@ src/train.py                train + evaluate + register a new version
 src/predict.py              inference
 src/api/app.py              FastAPI micro-service
 ui/streamlit_app.py         Streamlit interface
-tests/                      data, models, registry and API tests (18)
+tests/                      data, models, registry and API tests (20)
 requirements*.txt           production API / interface / development
 Dockerfile, .github/workflows/ci.yml
 ```

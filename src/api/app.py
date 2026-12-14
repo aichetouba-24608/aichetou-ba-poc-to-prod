@@ -28,6 +28,8 @@ class PredictRequest(BaseModel):
                               examples=[["How to parse JSON in python"]])
     model: str = Field("ml", description="'ml', 'dl' (latest version) or a version id such as 'ml-v1'")
     k: int = Field(3, ge=1, le=10)
+    threshold: float = Field(config.CONFIDENCE_THRESHOLD, ge=0, le=1,
+                             description="Below this probability the prediction is flagged as uncertain")
 
 
 @app.get("/")
@@ -50,7 +52,7 @@ def predict(req: PredictRequest):
     if any(not t.strip() for t in req.titles):
         raise HTTPException(status_code=422, detail="Titles must not be empty")
     try:
-        used, results = predict_tags(req.titles, req.model, req.k)
+        used, results = predict_tags(req.titles, req.model, req.k, req.threshold)
     except KeyError:
         raise HTTPException(status_code=404, detail=f"Unknown model '{req.model}'. See GET /models")
     except FileNotFoundError:
@@ -60,7 +62,8 @@ def predict(req: PredictRequest):
 
 @app.post("/predict/file")
 async def predict_file(file: UploadFile = File(..., description="CSV file with a 'title' column"),
-                       model: str = Form("ml"), k: int = Form(3)):
+                       model: str = Form("ml"), k: int = Form(3),
+                       threshold: float = Form(config.CONFIDENCE_THRESHOLD)):
     """Batch prediction: upload a CSV, get back the same CSV with predicted tags added."""
     try:
         df = pd.read_csv(io.BytesIO(await file.read()))
@@ -72,11 +75,12 @@ async def predict_file(file: UploadFile = File(..., description="CSV file with a
     if df.empty or len(df) > 5000:
         raise HTTPException(status_code=400, detail="The CSV must contain between 1 and 5000 titles")
     try:
-        used, results = predict_tags(df["title"].astype(str).tolist(), model, k)
+        used, results = predict_tags(df["title"].astype(str).tolist(), model, k, threshold)
     except KeyError:
         raise HTTPException(status_code=404, detail=f"Unknown model '{model}'. See GET /models")
-    df["predicted_tag"] = [r["predictions"][0]["tag"] for r in results]
+    df["predicted_tag"] = [r["predicted_tag"] or "uncertain" for r in results]
     df["probability"] = [r["predictions"][0]["probability"] for r in results]
+    df["confident"] = [r["confident"] for r in results]
     df[f"top{k}_tags"] = ["|".join(p["tag"] for p in r["predictions"]) for r in results]
     df["model"] = used
     return StreamingResponse(io.StringIO(df.to_csv(index=False)), media_type="text/csv",

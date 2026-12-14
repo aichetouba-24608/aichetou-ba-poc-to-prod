@@ -14,6 +14,9 @@ TEST_SIZE = 0.15
 VAL_SIZE = 0.15
 SEED = 42
 
+# Below this probability the prediction is flagged as uncertain (advice from the teacher: 0.4 or 0.5)
+CONFIDENCE_THRESHOLD = 0.5
+
 # Deep learning (TextCNN) hyper-parameters
 DL = {
     "max_len": 32,
