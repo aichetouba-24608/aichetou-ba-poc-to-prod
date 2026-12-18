@@ -17,6 +17,30 @@ SEED = 42
 # Below this probability the prediction is flagged as uncertain (advice from the teacher: 0.4 or 0.5)
 CONFIDENCE_THRESHOLD = 0.5
 
+# ---------------------------------------------------------------- automated workflow
+REPORTS_DIR = ROOT / "reports"
+
+# Frozen test set (the 520 test posts of v1). Never used for training, so every version
+# is evaluated on exactly the same questions: comparisons between versions are fair.
+REFERENCE_TEST_PATH = DATA_DIR / "reference" / "reference_test.csv"
+
+# Gate 1: checks on every data file BEFORE training
+DATA_CHECKS = {
+    "min_rows": 100,              # a file that is too small is suspicious
+    "max_empty_title_ratio": 0.05,
+    "max_duplicate_row_ratio": 0.10,
+}
+
+# Gate 2: checks on the new model BEFORE deployment (measured on the reference test set)
+QUALITY_GATE = {
+    "min_metrics": {              # absolute minimum to be allowed in production
+        "ml": {"accuracy": 0.50, "top3_accuracy": 0.70},
+        "dl": {"accuracy": 0.40, "top3_accuracy": 0.60},
+        "bert": {"accuracy": 0.50, "top3_accuracy": 0.70},
+    },
+    "max_drop": 0.02,             # may not be worse than the current production model by more than 2 points
+}
+
 # Deep learning (TextCNN) hyper-parameters
 DL = {
     "max_len": 32,

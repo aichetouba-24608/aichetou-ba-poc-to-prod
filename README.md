@@ -84,7 +84,62 @@ streamlit run ui/streamlit_app.py                 # terminal 2 -> http://localho
 
 Free instances sleep after 15 minutes without traffic: the first request then takes about a minute.
 
-## 7. Project structure
+
+## 7. Automated retraining workflow (MLOps)
+
+Goal: **drop a new data file, and everything else is automatic**, without ever putting a bad model in production.
+
+```
+new CSV pushed to data/  (or "Run workflow" by hand)
+        │
+        ▼  GitHub Actions: .github/workflows/retrain.yml
+1. Gate 1 - data quality      src/data_quality.py   columns, size, empty titles, duplicates
+        │  one bad file → STOP (red run), nothing is trained
+        ▼
+2. Retrain ml + dl            src/pipeline.py       on ALL data (old + new), minus the reference test set
+        ▼
+3. Evaluate candidate AND current production model on the SAME frozen reference test set (520 posts)
+        ▼
+4. Gate 2 - model quality     config.QUALITY_GATE
+        │  below the minimum metrics, or worse than production by > 2 points → REJECTED,
+        │  production keeps the current version
+        ▼  (only models that passed)
+5. pytest: the API must still work with the new versions
+6. Commit the new versions (models/ + registry.json + reports/) → ml-v2, dl-v2 ...
+7. Call the Render Deploy Hook → the API is redeployed
+8. Smoke test on the live API: the new versions answer   scripts/smoke_test.py
+```
+
+The Streamlit interface needs no redeployment: it reads `GET /models`, so new versions appear by themselves,
+and users can still select and compare older versions.
+
+**Why a frozen reference test set?** If each retraining made its own random test split, metrics of
+different versions would be measured on different questions and could not be compared.
+
+**Tested scenarios** (see `tests/test_pipeline.py`)
+
+| Scenario | Result |
+|---|---|
+| Same data again | ml: identical metrics (0.5673) → published; dl: random variation (-2.7 pts top-3) → rejected |
+| Batch of 4,000 rows with random labels (good format, bad quality) | passes gate 1, but ml accuracy falls to 0.215 → **both rejected**, production unchanged |
+| File with wrong columns | stopped at gate 1, nothing trained |
+
+**Reports**: `reports/last_pipeline_summary.md` (also shown on the GitHub Actions run page),
+`reports/history.jsonl` (one line per run: metrics history).
+
+**Setup**: on Render, API service > Settings > Deploy Hook: copy the URL. On GitHub, Settings > Secrets and
+variables > Actions > New repository secret: `RENDER_DEPLOY_HOOK_API` = that URL.
+
+**Limits and next steps (not implemented here)**
+- Data storage: new files arrive through Git; in a real product they would land in object storage (S3, GCS)
+  and be versioned (DVC), with a scheduled run (cron) instead of a push.
+- Model storage: model files are committed to Git, which grows the repository; a model registry
+  (MLflow, Hugging Face Hub, S3) would be better.
+- Gradual rollout: canary / A/B test of the new version on part of the traffic, automatic rollback.
+- Monitoring in production: share of uncertain predictions, data drift (new tags, new vocabulary).
+- Render free plan: no zero-downtime deploys, instances sleep after 15 min.
+
+## 8. Project structure
 
 ```
 data/                       CSV files (old + new data are combined)
@@ -93,11 +148,16 @@ src/config.py               paths and hyper-parameters
 src/registry.py             model versions (list, register, resolve)
 src/preprocessing/data.py   loading, cleaning, stratified splits
 src/models/                 ml_model, dl_model (PyTorch), dl_onnx (production), bert_model, text_vocab
-src/train.py                train + evaluate + register a new version
+src/train.py                manual training: train + evaluate + register a new version
+src/data_quality.py         gate 1: checks on data files
+src/pipeline.py             automated retraining with quality gate
+scripts/smoke_test.py       check of the live API after deployment
+data/reference/             frozen reference test set (never used for training)
+reports/                    pipeline reports and metrics history
 src/predict.py              inference
 src/api/app.py              FastAPI micro-service
 ui/streamlit_app.py         Streamlit interface
-tests/                      data, models, registry and API tests (20)
+tests/                      data, models, registry, API and pipeline tests (27)
 requirements*.txt           production API / interface / development
-Dockerfile, .github/workflows/ci.yml
+Dockerfile, .github/workflows/ci.yml (tests), .github/workflows/retrain.yml (retraining)
 ```

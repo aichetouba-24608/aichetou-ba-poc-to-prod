@@ -1,0 +1,521 @@
+post_id,title,tag_name
+2006548,SIFR Newbie: font display problem in non-flash browsers,css
+1999577,What are the ways to get a handle on the view amidst recycling?,android
+1994403,How can I open '_mysql.pyd' in 'D:\Python25\Lib\site-packages'?,python
+2003072,Action Filter ActionParameters,c#
+2004577,Convert string to guid in DataColumn,c#
+2004709,How to resolve Sql Server Error Message 117 - Too many prefixes for object name?,sql-server
+2004255,grab element id - jquery,jquery
+1998140,CodeContracts metadata errors during rewrite,c#
+2004621,please tell me which one is faster desktop application or web application in .net,.net
+2005934,"How can an EJB parallelize a long, CPU intensive process?",java
+2004774,How do I reliably release memory in iPhone app?,iphone
+2007816,UINavigationController switch views - slide from right to left,iphone
+1991175,How to Code a Solution To Deal With Large Numbers?,c
+1991296,How to add LINQ to SQL query results to Observable Collection?,c#
+1999181,"Is there a standard ""never returns"" attribute for C# functions?",c#
+1997894,Python's mechanize proxy support,python
+1990337,Jquery odd/even question with prepend/append,jquery
+1991993,Entity Framework sub query,.net
+1996125,"How to use the jQuery Validation plugin with metadata, jQuery Forms and xVal together?",javascript
+1994091,what is the best way to explain a c# program?,c#
+2008038,Catch a C Runtime Library fatal error in (mixed) .NET code?,.net
+1997268,How to reference different version of dll with MSBuild,c#
+1988645,Is it good practice to delete no longer used objects and variables in JavaScript?,javascript
+2006320,Click overlay for html page with click stats,jquery
+1991392,How can I send typed object from FMS to client,apache-flex
+2004968,Dir exists or not on FTP,c#
+2007541,WebService Problem Enum Value is not valid,c#
+1999300,How do I add content before </body> in extended page? (KID templates),python
+2005345,String manipulation in Python,python
+2007548,jQuery/AJAX redirect?,asp.net
+1988561,"Question on hadoop ""java.lang.RuntimeException: java.lang.ClassNotFoundException: """,java
+2003622,HTML: can my favicon be on a CDN instead of /favicon.ico?,html
+2000177,"WPF FlowDocument: force calculation of height etc. ""off screen""",wpf
+1992823,Using the PHP -W flag in a batch file,php
+2002479,"How can I make height: ""100%"" work cross browser in CSS?",html
+2002329,Coerce result row into object,sql
+1999292,Using textbox value as parameter in LINQ dat source/gridview : A value of type 'String' cannot be converted to type 'Double',c#
+1988908,iTunes Connect Promo Codes & App Updates,iphone
+1988679,Algorithm for generating a unique ID in C++?,c++
+1990702,Input type text field become a multiline in Html,php
+1989136,authorization web.config,asp.net
+1996658,Fast multiplication of very large integers,c#
+2006870,submit form with delay while entering data into input field,jquery
+2006022,spring mvc servlet initialization,java
+2007565,Strange problem with mysql procedures and PHP database connection,php
+1989581,WordPress Rewrite Plugin,php
+2004042,How can I create PDFs programmatically using Acrobat in .NET?,c#
+2006166,COleSafeArray / VARIANT memory leak?,c++
+2006434,Setting WPf Datagrid Combobox value to its respective textbox,wpf
+1990586,Flipping UIView inside UIScrollView,iphone
+2007373,UITableView reloading data / refreshing (possible duplication issue),iphone
+1989918,Is it possible to update the name of each checkbox in an html table using jquery,javascript
+1993850,C# Binary Search on 2 indexes,c#
+1988354,"Rails, Paperclip Failing to Save File",ruby-on-rails
+1991282,using php array in jquery,php
+1997420,How to redirect in ASP.NET based on URL?,c#
+2004720,How to add style from code behind?,c#
+1998749,uiTabBar - use for menu NOT view control? (iPhone),iphone
+2001368,Custom HttpHandler to block downloads of .wmv files,.net
+2001050,drop down menu padding in IE,css
+1989175,JQuery / $.get is not displaying my data,jquery
+1997089,How to Slow down the browser,javascript
+1995808,game programming in C#: sprite collision,c#
+1993390,Static linking vs dynamic linking,c++
+1996867,Controlling access to output in multi-threaded applications,c++
+1988274,ruby working on array elements in groups of four,ruby
+2004931,ReSharper hints that I should do static methods in WebForms - Why? Am I missing something?,c#
+2005473,Rules for using the restrict keyword in C?,c
+2001722,Cancel a net stream to fms server from flex,apache-flex
+1993722,Rakefile not getting deployed with capistrano,ruby-on-rails
+1990032,"Using C++, how do I correctly inherit from the same base class twice?",c++
+1998190,EL over Scriptlets,java
+2002220,Changing ASP.NET MVC default folder structure,asp.net-mvc
+1997244,Can't find thread.py,python
+2002209,Execute a javascript function when textbox is populated in jQuery?,asp.net
+2003284,how can i use '__set__',python
+2003003,Why does the xor operator on two bytes produce an int?,java
+1999874,how to load external flash in html,html
+1989059,Match words separated by punctuation characters using regex,javascript
+1991269,Why FaceboxRender is not working?,jquery
+2003183,Object and Function are quite confusing,javascript
+2005211,When to use lock vs MemoryBarrier in .NET,.net
+1995838,Capistrano error: Host does not exist / svn: Connection closed unexpectedly,ruby-on-rails
+2007013,Hibernate UserType and a defined length,java
+1997358,"Pros and Cons of autoincrement keys on ""every table""",sql
+2003248,Creating every possible value of a fixed size array,c
+2003422,PHP function to return a reference a variable,php
+1988252,How to remove folder with PHP?,php
+2006615,Limit JTextPane memory usage,java
+1999184,iPhone code - CGPoint assign problem,iphone
+2005260,Access denied running sn.exe on Windows 7,.net
+2003788,Learn different Java technologies without GUIs?,java
+2001575,Few confusing things about WebControl.Style property,asp.net
+1998239,mysql_free_result() or mysql_close(),php
+1993624,C win32 wrapper,c
+1988424,Return all values from table if query string is empty,c#
+1997786,Recommended two-way encryption gems for Ruby?,ruby
+2000438,Convert a jQuery object and contents to string?,jquery
+1999412,How to move my cursor to the last record in MySQL using Python?,python
+2000478,Extend from Generic Supertype?,java
+2002692,Clone a row with a primary key in SQL?,c#
+1996591,How to get a Blob size? (Python Google App Engine),python
+1994843,WaveChannel32 gives me an exception: Offset and length were out of bounds,c#
+1989177,How to manage @todo programming stuff?,java
+1993016,Android: How to keep GPS active until more accurate location is provided?,android
+2004142,Problem with viewing a text file on UIWebview,iphone
+2004130,How to display a side bar menu,javascript
+1992816,How to handle seg faults under Windows?,windows
+1997653,PHP: Get n-th item of an associative array,php
+1993567,Binding a combobox's selected item and items list to different properties in wpf,wpf
+1994576,how to use a resource file (txt - tab delimited) as a data source for win32 application,c++
+1994369,Getting DropDownList Value is generating strange behavior,asp.net
+1997739,mysql_result vs mysql_array_assoc,php
+2006315,Create and fill an xml document with xmlbeans,java
+2000388,How to change the allowed amout of allocated memory?,php
+1989213,JPA's context injection,java
+1999930,How to show an actionsheet when the username/password isn´t correct for Twitter?,iphone
+1988294,How to modify the content of fb:request-form dynamically using Javascript?,javascript
+1993826,Drag and drop ordering of formset with extra entries,javascript
+1990748,"Is there a ""for xml path"" equivalent in LINQ to SQL?",c#
+1997509,How do I output these PHP array values?,php
+1995295,Detect encoding of RTF document in Java,java
+1999842,JAVA:open file with different credentials,java
+1998754,After applying while condition code starts acting differently,iphone
+2001703,Cannot understand how to get data from checklistbox in wxpython,python
+1990798,Info.plist file processing modifies executable,iphone
+1997544,Trouble with jquery lavalamp,jquery
+1987892,what are java executable format both in unix and windows,java
+1999150,Is it possible to have identically named source files in one visual studio c++ project?,c++
+1999013,C#: How can I detect the bitness of an other process... not the current one,c#
+2001138,How to create dynamical scoped variables in Python?,python
+2001846,"""Could not load file or assembly 'Microsoft.Practices.EnterpriseLibrary.Validation"" exception",c#
+1998752,memset() or value initialization to zero out a struct?,c++
+1988231,Regex help: My regex pattern will match invalid strings,c#
+2007142,Generic Class Members in C#?,c#
+1996137,How do I write a Hero like unlocking app for the Milestone (Droid)?,android
+2006921,C++ exception handling with source code line info,c++
+1988623,Starting Apache service with a variable that can be later accessed via PHP?,php
+1989084,XAMPP + Perl + PHP. Not sure how to run Perl script,php
+2006504,c++ data alignment /member order & inheritance,c++
+1997292,mysql query adding to a decimal doubles value of the addend for some reason,php
+1987773,Use associative arrays with preg_replace,php
+1992808,"css layout - 2 column, dynamic width problem",html
+2006583,Get Identity Column Value in C# 'Dataset'--Access DataBase,c#
+2002403,Prevent Adblock Users from Accessing Website?,php
+2001629,MVC2: Can't convert String to ExtensionDataObject (without knowing I wanted to),asp.net-mvc
+2004344,How do I handle ImeOptions' done button click?,android
+2005419,select element with prototype,javascript
+2005797,Managing NHibernate Session In Long Running Operation,.net
+1990283,C++ Dialog box With timer,c++
+1999088,model update method in rails,ruby-on-rails
+2000983,PHP passing a class name becomes a string when passed to a function,php
+1989554,ASP.NET How can i add superscript into a label control?,asp.net
+2007532,WPF: How can I avoid the flickering of the checked checkboxes in a ListBox or a ListView?,wpf
+1999307,Why do we need to specify class inside <persistence-unit> element?,java
+2006744,"What does ""exposition only"" mean? Why use it?",c++
+2005115,"Fetching remote objects add ""_$$_javassist_x"" to type",java
+2003904,LINQ to SQL : Why can't I have a Zero to Many Cardinality,c#
+2000073,How to force Grails to use proper column type in MySQL for Map field,mysql
+1990284,AutoHotkey MouseMove not centering properly,windows
+1989040,cmd: unexpected error with @pause and path>txt,windows
+1988135,error from debugger :error launching remote program,iphone
+1995929,C# asynchronous socket BeginSend,c#
+2002954,Execute a one-way wcf service operation from powershell,.net
+2001897,get the value of an url response with curl,php
+1992059,Removing image from UIImageView,iphone
+1997359,Weird CodeIgniter Upload Problem,php
+1992052,How do you get the time interval for UIDatePicker in UIDatePickerModeCountDownTimer mode?,iphone
+1993925,How do I add labels to CPBarPlot barplots?,iphone
+1987856,Yui files are too heavy and affect site's performance,asp.net
+1996633,How to import data to Core data,objective-c
+1994255,How to write console output to a txt file,java
+1995766,Arabic translation for iPhone,iphone
+1993717,what is the differences of purchase in app and create your own link to pro version?,iphone
+1993788,Suggestions on making multi-language web site,ruby-on-rails
+1997224,How do I associate events with an image view?,iphone
+1994507,how to start a thread when django runserver?,python
+1992486,Why doesn't the JVM cache JIT compiled code?,java
+2003963,MSVC and FreeGlut Compiler Error,c++
+2005161,Django: Check if foreign key attribute is set,django
+1992333,PHP verify PayPal Donation,php
+2000562,Clicking A tag in IE6 and FF using jQuery,jquery
+1991199,PHP scandir causing extra files,php
+1998493,How to get the error message from model state,asp.net-mvc
+1993225,"timeout in php, is there any other way than using sessions?",php
+2000785,Clone entire database with a SP,sql
+1987881,How to have different edit options for add & edit forms in jqGrid,jquery
+1994121,What is the best practice to restrict off and on times in a database?,mysql
+2003201,Observing pinch multi-touch gestures in a UITableView,iphone
+2002716,C#: Abstract Strategy base class serving as Abstract Factory for Strategy objects,c#
+1993534,PHP - Over-commenting?,php
+1994344,using SMO .net to backup and restore through DeviceType.Pipe,sql-server
+2003164,Get my Event to show up in the Properties window,c#
+1990793,Application Deployment Descriptor in Java EE 6,java
+2007463,Degree of relation between Java object and classes/interfaces?,java
+1987977,Linking an external CSS stylesheet to HTML,html
+1994666,PHP: How to include a class,php
+2006064,PHP Session Class and $_SESSION Array,php
+1991127,Open a popup browser window to select a record,php
+2007831,Java daemon design practices,java
+1997015,Add class in java,java
+1994458,ASP.net DataReader execution technique,asp.net
+1993509,field type for unix timestamp,sql
+2002260,Flex dataGrid how to color empty rows?,apache-flex
+2003955,how do i tell a website that it's a UIwebview so it can use css to redraw view,iphone
+1989649,How do I get Java to use my multi-core processor with GZIPInputStream?,java
+1991481,How to embed audio message into an audio file with php?,php
+2003801,Multiple models sent to a single view instance,asp.net
+2003285,"Can I tell activerecord to not convert ""datetime"" data to objects when I access?",ruby-on-rails
+1994518,image included javascript not appear in the webView,javascript
+1994509,using image as reset button,html
+2006340,add dynamically images to a fixed height and width DIV,c#
+1989032,"Objective-C, Set UITextField Value from this:",objective-c
+2006248,"Looking for SVG drawing application, open source based on Java apache batik library",java
+1994408,Perl: Update Multiple Rows with one MySQL Call,mysql
+1996676,vs2010 express asp.net c#: facebook asp.net application,asp.net
+2006336,Regex to match if string DOES NOT have more than one period . Matching URL paths that are NOT fully qualified,c#
+1995902,JQuery hover function causes my div to hide,javascript
+2004182,Cocos2d and chipmunk how to simulate depth?,iphone
+1998094,Java JNI - associating resources allocated in C with java objects?,java
+2001273,How to add ASP.net webservice directive to CodeDom generated .asmx file,asp.net
+1997336,How to deal with html excerpt?,php
+1991750,double execution,c#
+1990421,Any .NET ecommerce packages using MVC and Linq?,c#
+2007443,SQL server transactions in PHP,php
+1994294,Why can't I find '__path__' in django.db.__init__.py?,python
+1992163,Detect system standby/sleep/hibernate from .NET Windows Service?,c#
+1999961,how to get scrollTop position of parent window,javascript
+1997118,How to detect a Dictionary included a subDictionary or not?,c#
+2001812,Remove status bar from CKEditor,javascript
+1993759,Can I get a little help on this php/javascript voting code?,php
+1988541,jQuery + XML problems,jquery
+1994920,Calculus in Ruby,ruby
+2002586,Is REXX available in .NET?,.net
+1988012,"HTTPWebRequest, SSL end point validation and",.net
+2000668,Error when calling a .net dll from Com Visible dll using javascript,c#
+2004416,Extension methods on a static class?,c#
+1992359,How to authenticate your server to my server when a user loads your page in PHP?,php
+1993154,Simple way to parse XML to an tableview Objective C,objective-c
+1993057,Dynamically change the content of of control based on a value,wpf
+1995847,Desktop shortcut to restart a windows service,windows
+2000908,Oracle SQL query: Retrieve latest values per group based on time,sql
+2004080,"versatile blog for ruby on rails, password protection?",ruby-on-rails
+2003481,Which authentication mechanisms should I support in a new web project?,asp.net
+1991676,What's the difference between openssl_pkcs12_export() and openssl_x509_export() PHP functions?,php
+1993604,How can I force cherrypy to accept a variable number of GET parameters?,python
+1991146,How can I check that PowerPoint or point viewer is installed on the machine?,c#
+1997084,Prevent parent container click event from firing when hyperlink clicked,javascript
+1993309,"Complete C++ ""from scratch"" frameworks",c++
+1989504,getting a 'name' based URL in RESTful routes instead of an id based url,ruby-on-rails
+2002401,this[string name] in Generic Collection,c#
+1999107,android link dex files,android
+2006190,python equivalent of '#define func() ' or how to comment out a function call in python,python
+1989299,Resolving wrapper classes in C# with the Unity IoC container,c#
+2003658,"For developers, is it worth it to learn/use SSIS?",.net
+2006236,"Unable to do LIKE search on word containing ""aa""",sql
+2000599,How to send an array of object from iPhone app to a PHP Script with JSON,php
+2005004,How to write binary data to file in assembler?,c
+1996514,"Saving data in SQL Server, the right approach",sql-server
+1996935,PHP: Using strpos() to find only the needle,php
+1998400,Data directory has no read/write permission in Android,android
+1993216,boost::asio cleanly disconnecting,c++
+1999988,How to check whether a file/dir is writable in batch scripts,windows
+1997293,ASP.NET MVC 2 RC client side validation not working,asp.net-mvc
+1992659,Python Working with lists based on indexes,python
+1997907,"Object Orientation, Rails",ruby-on-rails
+1990394,mysql num rows is failing,php
+1990444,Help with editing an existing Javascript file,javascript
+2002322,How do I save a bitmap as a 16-color grayscale GIF or PNG in ASP.NET?,c#
+1996251,How do I create new directory asp.net in c++ for window form button click,asp.net
+2000893,How can I get the instance that created another object's instance in php?,php
+2006762,How can I map my LINQ to SQL grouped result to this existing interface?,c#
+1990911,Embeddable text are where users can insert the html,html
+2000864,How to remove an element from a PHP array if the key equals 'index'?,php
+2003558,PHP wordpress style related posts,php
+2003012,PHP Transparent Image Layering Problems,php
+2004147,"SQL CASE [Column] WHEN IN ('case1', 'case2') THEN 'oops' END?",sql-server
+1987887,"Which is more efficient: Bit, byte or int?",c++
+2006991,Adding dynamic DisplayObjects in Flex,apache-flex
+1988052,Drupal session help needed,php
+2006737,Troubleshoot ASP.net possible memory leak,asp.net
+1991591,how to notify my application when show desktop/minimize all/ all windows minimized?,c#
+1999309,Question about rotating a slider,iphone
+2007921,Check query results before running,sql
+1996403,Is there any way to re-use editor & display templates in asp mvc applications?,asp.net-mvc
+1998967,Why does it print funny characters? unicode problem?,python
+1992357,Animating an NSView in from Below,objective-c
+2007107,"Is the Network Performance counter ""Bytes Total/sec"" is reliable",c#
+1999144,Calling a variable from another function Python,python
+2006632,PHP how can i check if a file is mp3 or image file?,php
+2001526,Searching whether data in one table exists in another table using full text search SQL Server 2008,sql-server
+1988572,Seek overview of the '=>' operator,asp.net-mvc
+1988913,How to make app retrieve information from a web site?,android
+1991815,File writing does not happen when it is supposed to happen in the program flow,python
+1991337,Extract text and links from HTML using Regular Expressions,html
+1994771,In tsql is an Insert with a Select statement safe in terms of concurrency?,sql-server
+2004363,How to collate SQL_Latin1_General_CP1_CI_AS using IN operator,sql-server
+2007715,"How to use Ruby to scrape, build a session, and launch a page on a target site",ruby
+2003526,Is it fine with PHP to assign NULL here?,php
+2002878,Notification on screen orientation change,.net
+1992132,Constructor dependency injection with Servlet 3.0?,java
+2005297,Multilingual Application,asp.net
+1999735,Segmentation fault when updating an array value,c
+1999549,decoupling django apps - best practice to layout a project,django
+1991430,coming soon (launching soon) page for rails,ruby-on-rails
+1999071,show/hide image on click,javascript
+1998113,Control sort order of files in zip archive,java
+2004364,Increment Numpy array with repeated indices,python
+2004832,Write to a textfile using Javascript,javascript
+1997580,Is there a way to have a non-persistent field in GAE/J using JDO?,java
+2001189,PostgreSQL notice processing,c
+2004807,"SQL Query: Which one should i use? count(""columnname"") or count(1)",sql
+1988973,How to reinterpret the bits of a float as an int,java
+2004608,"Eclipselink JPA, Oracle, Weblogic, Calling Persist does not commit to database",java
+2002951,Deselect highlighted link when webView:shouldStartLoadWithRequest:navigationType: returns false,javascript
+1992481,How do I call json by its key?,c#
+1990917,What kind of API response does this script produce?,php
+2004380,PHP sorting by age and color coding the results?,php
+1994620,MySQL Connection Error with JSP,java
+2005549,How to check if a file has access denied and how to give rights(777) to a file in php?,php
+2003648,"CoreData: ""Dangling reference to an invalid object."" error",iphone
+2003059,Make sure first ajax function finishes before second one,javascript
+1993682,Why does my QGraphicsView not showing up in my MainWindow in Qt4?,c++
+2005148,How to split a string and skip whitespace?,ruby
+1999758,Logging Exceptions Location within a DAL Class,.net
+2004868,Best way to write this query,sql
+2004943,rewriting links in scraped content using mod_rewrite,php
+2001765,Counting days excluding weekends,ruby-on-rails
+1992400,how to send through ServletOutputStream characters in UTF-8 encoding,java
+2000759,Is jQuery compatible with ExtJS?,javascript
+2007786,Python decorator with instantiation-time variable?,python
+1992342,Centering a specific element inside a div using CSS?,css
+1990658,How do I put viewController's into a UIScrollView,iphone
+1988921,How can I put two queries in one mysql_query?,php
+2006507,Add parameter to Button click event,c#
+1993671,Window.Margin & Window.Padding don't work,wpf
+2006161,changing the value of const variable in C++,c++
+1994646,object disappears after move in flex 3,apache-flex
+1998627,How do you move a partitioned table from one tablespace to another in Oracle 11g?,sql
+1990665,memory overhead of pointers in c/c++,c++
+2006453,"Web service is giving ""illegal refid function""",ruby-on-rails
+1992906,Why It is not possible to serialize PHP built-in objects?,php
+1994164,Where's the best samples of Microsoft for developing c# win-based programs which connect to SQL Server Data base?,c#
+1998614,clear jBoss DLQ,java
+2002677,PHP checking entries in array for duplicates,php
+1994239,having two table views in a single xib one of plain style and the other grouped styled,iphone
+1999051,Links in PHP help,php
+2000065,Right DBMS for the job?,mysql
+2001397,Autmatically create table on MySQL server based on date?,sql
+1999035,How to detect window was resized by Windows7,.net
+1997711,how to clear a graphic object without using clear() method in c#?,c#
+2002057,Efficient Matching Algorithm for Set Based Triplets,java
+1992312,"Meaning of ""Select tables optimized away"" in MySQL Explain plan",sql
+1988849,Using enums with Pococapsule (C++ IoC-container),c++
+1998881,NSIS - How to run Java Application In NSIS?,java
+1988189,SQL Count(*) on multiple tables,sql
+1992200,Display Dialog from Chrome Extension,javascript
+1995054,jquery dynamically adding button element with 'type' attribute failed in IE7,jquery
+1991820,SQL Server - something available to practice dev for beginner,c#
+2006611,How to leverage development tools,java
+1992127,Javascript/Jquery Refresh timer,javascript
+1997712,Why is my menu DIV overflowing its parent?,css
+1989309,"<a href =""somewebsite.com""> takes to localhost/somewebsite.com , Why?",html
+1987730,How to permit HTML to break at specified points?,html
+2007175,Auto_complete_for question,ruby-on-rails
+2001914,Is there an version of List that has Add and Remove events,c#
+1997645,How to change the color of scrollbars,javascript
+1991419,How does a parameterless View() command reaches the correct view in Asp.NET MVC?,.net
+1996318,c# Registry System.Byte[] to string,c#
+1994021,"How can I get my program to do anything when a ""multidigit number with all digits identical"" appears?",c
+2005973,Javascript Calendar,javascript
+1988771,A naming convention that works with IntelliSense,c#
+2006053,Converting MyISAM to InnoDB. Beneficial? Consequences?,mysql
+2005470,Question related to 404 and PHP,php
+1996232,Adding a URL Fragment to an MVC ActionLink,c#
+1995357,"When I create click events for my Menu, I end up having about 20 events for each MenuItem. Is this the prefered way?",c#
+1993489,"Jquery - selector, made of object and string, can it be done?",jquery
+2005898,Limiting the features of an embedded python instance,python
+2002502,How can I rename files to a unique name that is fool proof in C#?,c#
+1989289,Having .NET control databinding update dataSource fired onChange (as opposed to onUnfocus)?,c#
+1997288,Is a 3 (physical) tier architecture inefficient?,c#
+1987682,Intrepreting/Parsing JSON data with jQuery getJSON,javascript
+2004802,Add a component into Jframe or JLabel created by Netbeans,java
+1998408,enterprise with jdbc,java
+1988033,Use URL to show new activity?,android
+1992161,Audio fingerprinting system in Java,java
+2002922,How do I copy a chart image to the clipboard using C#2010?,c#
+1992874,Multiple file upload with ASP.NET MVC & jQuery Multiple File Upload Plugin,jquery
+1999514,Returning a value type from a property,c#
+1998952,ASP.NET: Proper implementation of nested API calls using connection pool and nested transactions,c#
+2005282,Blogs to follow?,asp.net
+1989856,Preserving color when redirecting output from stdout and stderror in C#,c#
+1997239,xcode global variables,objective-c
+2005759,Visual module in python assign objects,python
+1997845,"Client-side processing vs server-side processing , which is fast?",php
+2006478,javascript validation- rbColorId object is still detected,javascript
+1991845,Sending a Javascript request in rails,jquery
+1987601,identical contact forms behaving differently on different hosting accounts,php
+2001156,Serial COM-connections 64bit versions,.net
+2002354,How can I do the reverse of a regular PayPal transaction? (Pay out to the customer rather than them paying us),asp.net
+1997679,Alternative pygame resources,python
+2003371,Django: Setting context by url's GET,django
+2005825,Can i call a function defined in one partial class from another partial class. Is it possible?,c#
+2005747,"""Could not load type [Namespace].Global"" causing me grief",c#
+1992220,Getting a Column's Max Value,mysql
+1993327,Calculating maximum package size (in PHP),php
+1990512,Add comma to numbers every three digits,jquery
+1990064,iPhone Function Symbol Not Found,iphone
+2003290,What differences do I have to take into account if using MySQL Transactions?,php
+1988751,HttpService question,apache-flex
+1991945,Ruby gsub function,ruby-on-rails
+1996234,"Json + java, cannot get an item",java
+1991449,How do I import a class into an iPhone project?,iphone
+2000202,Python string splitting,python
+2006890,What database user permissions are needed?,sql-server
+1999086,Best way to plug memory holes in J2EE struts app (without paying money :( ),java
+1990321,Date minus 1 year?,php
+1990258,WPF: dependency property with type of Template - where to get default template (to set as default value)?,wpf
+2003588,Too Many Columns in MySQL - error 1117,mysql
+2005200,insert query with a subquery,mysql
+1987589,"Objective-C, How can i get the value of a UITextField?",objective-c
+2000794,Strange IIS Windows Authentication behavior,asp.net
+1990835,Migrate user accounts from Joomla to Django,django
+1994729,a sql question about linking tables,sql
+2002119,Alternative to PyGObject?,python
+2005244,from html to servlet,java
+1997371,Are servlets the only way to write a Java Web Application,java
+2002198,Editable Java charting libraries,java
+2006115,Python Encoding Issue,python
+2003354,How can I report progress from a background task?,java
+1996686,AuthToken from AccountManager in Android Client No Longer Working,android
+2001637,opaque (abstract) data types in C,c
+1989900,How can I create NUnit tests with ReSharper?,c#
+1989572,Are you sure you want to delete?,jquery
+2007794,"How do I have a TABLE grow to be the same height as its container? (or, battling IE JavaScript slowness)",html
+1994686,Excel file generation on server without Excel installed,asp.net
+1992891,Select unique option in multiple select box with option group,jquery
+1992509,Best way to decode hex sequence of unicode characters to string,c#
+1992657,How do I open all files of a certain type in Python and process them?,python
+2005331,how to minimize battery drain in a heavy service,android
+1991192,Cross domain XMLHttpRequest,php
+2001217,Do multiple import statements in a program affect performance?,java
+1990796,SPItemEventReceiver Context SiteId/WebUrl Incorrect,c#
+1989858,Retrieving iTunes App Store XML with cURL and PHP,php
+1988349,Array.push() if does not exist?,javascript
+2001146,Reflection to access advanced telephony features,java
+2004298,Input field containing double quotes value,php
+1989511,Problems assigning dict values to variables,python
+2000331,"Problem allocating heap space over 4 GB when calling java ""from Python""",java
+1999323,access to standalone app with more stable database,c#
+2004176,Get Random number of lines from textfile with group by,c#
+1994157,"python, and unicode stderr",python
+2005075,Add Exception to firewall on Mac either during installation of application or when application is launched,c++
+2003992,best way to store a variable available to every session in php,php
+1992299,ASP.NET and storing dynamic data - XML or Database?,.net
+1998133,How does ADO.NET store dates and time?,sql
+1988723,Redirect user to Captcha after X failed login attempts,asp.net
+2001460,What is the Explanation for DOMDocument's Inconsistent Behavior when Dumping a non-ASCII Character?,php
+2001174,Launch script on any network connection,python
+1991899,UIImage detecting touch and dragging,iphone
+2007246,Combining a datastore with Mapkit,iphone
+1987833,How to synchronize column widths between two nested datagrids?,wpf
+2004127,CSS Problem: Text Sitting Below Fixed Position Div,css
+1994186,Casting between integers and pointers in C++,c++
+1996855,News section with ASP.NET MVC,asp.net-mvc
+1998632,Invoke PostgreSQL Stored Procedure using C,c++
+2007528,Adding nl2br to my Wordpress custom Meta Box,php
+1990332,How to reference dynamic form elements and keep the previous elements working?,php
+2006432,Finding the first focusable item of any type within a div,javascript
+2001624,jquery lavalamp focus,jquery
+1996101,GMap.NET shows no map,c#
+1996148,"Client Side javascript call from ASP control throws ""Too many characters in character literal"" error!",asp.net
+2002623,C# console tetris programming. Making the pieces move?,c#
+1987602,Pure virtual method called,c++
+2002180,Python CGI transaction,python
+1997187,Data Persistance in iPhone Applications,iphone
+1998987,How do i use Django and UTF-8 content-type for template?,python
+1990471,iPhone only server?,iphone
+1992203,Problems with the Add method of the list function,.net
+1989419,Eclipse: is there a way to get Eclipse to output the commands given to run your program?,java
+2006564,whats new in .net 4.0 for webparts,.net
+2004185,WPF Image control to progressively load multipage tiff,c#
+1989976,How do I scroll the iPhone UIPickerView from the last item to the first and continue forever?,iphone
+1989364,Java: How to create an array of objects which include arrays?,java
+2003036,PHP: Using spaces in associative array indices,php
+1993036,"Run function in ""background""",php
+1988532,Codeigniter and SWFObject,apache-flex
+2005301,Why are divs behaving like this?,html
+2005688,Select DIV with highest z-index,javascript
+1997325,IE CSS DIsplay Issue,html
+2004903,django form dropdown with all users in it,django
+1994970,C++ - Failed loading a data file !,c++
+1994053,joomla's hwdvideoshare module help,php
+1990210,Reducing the memory footprint of a C# application,c#
+1999006,Wordpress Admin Section users.php,php
+2004780,Restricting open dialog box to certain files using javascript,javascript
+2007574,ASP.NET weird behaviour on render,asp.net
+1996635,changing UIImage in UIImageView in UIScrollView,iphone
+1996845,Interface Builder (iPhone dev) custom button background Image does not respect Stretching settings,iphone
+1999578,Using Linq to select maximum value in a group,c#
+1990482,Javascript working in firefox but not IE or chrome,java
+1994676,Hooking DirectX EndScene from an injected DLL,c++
+1988133,How to write print css to get print from web pages in almost same manner as we get from MS word?,javascript
+1998996,organize HTML inside Javascript functions,javascript
+1998916,Creating a mobile version of a website,iphone
+1988996,Detect CPU Architecture (32-bit / 64-bit) runtime in Objective C (Mac OS X),objective-c
+2005250,How to design a webpage to be print friendly?,css
+2000239,IIS 6.0 Load Balancing and ASP.NET In-Proc Session,asp.net
+1987693,How to query the MMS Log in Android,android
+2002282,C++ std::queue::pop() calls destructor. What of pointer types?,c++
+2003334,How to convert List<Company> to List<ICompany>,c#
+1998677,wiki/docbook/latex documentation template system,python
+2003608,Linux equivalent of GetCommandLine and CommandLineToArgv?,c
+2003867,Django File Access Security,django
+1995328,Are there any better methods to do permutation of string?,c++
+1992750,"How do I sort the symbols of other sections besides the ""COMMON"" section?",c
+1994242,trying to retrieve file from blobstore and send it as mail attachment using google app engine,java
+2004491,Convert string to symbol-able in ruby,ruby-on-rails
+2007516,Is there a posix SIGTERM alternative on Windows? - (A gentle kill for console application),c#
+1989377,Access Parent object PHP,php

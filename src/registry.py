@@ -46,7 +46,7 @@ def model_file(model_type: str, version: int) -> str:
 
 
 def register(model_type: str, version: int, metrics: dict, n_train: int, data: str,
-             path: Path = REGISTRY_PATH) -> dict:
+             path: Path = REGISTRY_PATH, extra: dict | None = None) -> dict:
     entry = {
         "id": f"{model_type}-v{version}",
         "type": model_type,
@@ -56,6 +56,7 @@ def register(model_type: str, version: int, metrics: dict, n_train: int, data: s
         "metrics": metrics,
         "n_train": n_train,
         "data": data,
+        **(extra or {}),
     }
     entries = [e for e in _read(path) if e["id"] != entry["id"]]
     _write(entries + [entry], path)

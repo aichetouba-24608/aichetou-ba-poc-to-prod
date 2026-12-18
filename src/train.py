@@ -34,34 +34,46 @@ def evaluate(model, texts, truth):
     return metrics, classification_report(truth, preds, zero_division=0)
 
 
-def train_one(model_type: str, s) -> dict:
+def fit_model(model_type: str, s):
+    """Train one model on the splits. Returns (model, number of training examples). Nothing is saved."""
     if model_type == "ml":
         from src.models.ml_model import MLTagClassifier
         # hyper-parameters were chosen on val beforehand, so we refit on train + val
         model = MLTagClassifier().fit(list(s.train.text) + list(s.val.text),
                                       list(s.train.tag_name) + list(s.val.tag_name))
-        n_train = len(s.train) + len(s.val)
-    elif model_type == "dl":
+        return model, len(s.train) + len(s.val)
+    if model_type == "dl":
         from src.models.dl_model import DLTagClassifier
         model = DLTagClassifier().fit(list(s.train.text), list(s.train.tag_name),
                                       list(s.val.text), list(s.val.tag_name))
-        n_train = len(s.train)
-    elif model_type == "bert":
+        return model, len(s.train)
+    if model_type == "bert":
         from src.models.bert_model import BertTagClassifier
         model = BertTagClassifier().fit(list(s.train.title), list(s.train.tag_name),
                                         list(s.val.title), list(s.val.tag_name))
-        n_train = len(s.train)
-    else:
-        raise ValueError(model_type)
+        return model, len(s.train)
+    raise ValueError(model_type)
 
-    texts = s.test.title if model_type == "bert" else s.test.text
-    metrics, report = evaluate(model, list(texts), list(s.test.tag_name))
 
+def model_inputs(model_type: str, df):
+    """BERT reads raw titles, the other models read cleaned text."""
+    return list(df.title) if model_type == "bert" else list(df.text)
+
+
+def publish(model_type: str, model, metrics: dict, report: str, n_train: int, extra: dict | None = None) -> dict:
+    """Save the model as a new version and register it (it becomes the latest of its type)."""
     version = registry.next_version(model_type)
     model.save(config.MODELS_DIR / registry.model_file(model_type, version))
     (config.MODELS_DIR / f"{config.AUTHOR}_{model_type}_v{version}_report.txt").write_text(report)
     data_files = ", ".join(sorted(p.name for p in config.DATA_DIR.glob("*.csv")))
-    entry = registry.register(model_type, version, metrics, n_train, data_files)
+    return registry.register(model_type, version, metrics, n_train, data_files, extra=extra)
+
+
+def train_one(model_type: str, s) -> dict:
+    """Manual training (no quality gate): train, evaluate on the test split, publish."""
+    model, n_train = fit_model(model_type, s)
+    metrics, report = evaluate(model, model_inputs(model_type, s.test), list(s.test.tag_name))
+    entry = publish(model_type, model, metrics, report, n_train)
     print(report)
     print(json.dumps(entry, indent=2))
     return entry
