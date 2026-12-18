@@ -1,0 +1,72 @@
+# Automated workflow: new data -> checks -> retraining -> quality gate -> tests -> publish -> redeploy -> live check
+#
+# Triggered when a CSV file is added or changed in data/ (or by hand: Actions > Retrain and deploy > Run workflow).
+# Needs one secret (Settings > Secrets and variables > Actions):
+#   RENDER_DEPLOY_HOOK_API = the Deploy Hook URL of the API service on Render (Settings > Deploy Hook)
+
+name: Retrain and deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/*.csv"]
+  workflow_dispatch:
+
+permissions:
+  contents: write          # to commit the new model versions
+
+concurrency: retrain       # never two retrainings at the same time
+
+env:
+  API_URL: https://aichetou-ba-tag-api.onrender.com
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+
+      - name: 1-4. Data checks, retraining and quality gate
+        id: pipeline
+        run: python -m src.pipeline
+
+      - name: Show the report on the run page
+        if: always()
+        run: cat reports/last_pipeline_summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the full report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-report
+          path: reports/
+
+      - name: 5. Test the API with the new models (before publishing)
+        if: steps.pipeline.outputs.published == 'true'
+        run: pytest -q
+
+      - name: 6. Publish the new versions (commit to the repository)
+        if: steps.pipeline.outputs.published == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models reports
+          git commit -m "Retraining: publish ${{ steps.pipeline.outputs.versions }}"
+          git push
+
+      - name: 7. Redeploy the API on Render
+        if: steps.pipeline.outputs.published == 'true'
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_API }}"
+
+      - name: 8. Check the API in production
+        if: steps.pipeline.outputs.published == 'true'
+        run: python scripts/smoke_test.py "$API_URL" ${{ steps.pipeline.outputs.versions }}
